@@ -17,6 +17,10 @@ class PolicyBuildTests(unittest.TestCase):
   self.run_build(); text=(ROOT/'dist'/'index.html').read_text(); js=(ROOT/'dist'/'assets'/'app.js').read_text();
   for marker in ('href="#main"','role="status"','<noscript>','<label for="policy-search"'): self.assertIn(marker,text)
   self.assertIn('fetch("policy-snapshot-v0.1.0.json")',js); self.assertNotIn('https://',js)
+ def test_every_page_footer_links_to_repository(self):
+  self.run_build(); pages=[ROOT/'dist'/'index.html',*sorted((ROOT/'dist'/'policies').glob('*.html'))]; marker='<a href="https://github.com/LarrySharpeOfficial/policy-knowledge-base">GitHub repository</a>'
+  self.assertEqual(len(pages),4)
+  for page in pages: self.assertIn(marker,page.read_text(),page.name)
  def test_origin_trial_meta_is_explicitly_configured(self):
   token='test-origin-trial-token'; original=os.environ.get('WEBMCP_ORIGIN_TRIAL_TOKEN','')
   try:
