@@ -2,7 +2,31 @@
 
 The video archive is source material, not automatically publishable policy content. This pipeline preserves provenance and timestamps while keeping source extraction separate from editorial approval.
 
-## Current inventory
+## AI Class archive incorporation (2026-12-08)
+
+The [archive inventory](../data/archive-video-inventory.json) and [archive editorial queue](../data/archive-editorial-review-queue.json) incorporate the retained AI Class source metadata without publishing full transcripts. These are separate from the initial two-channel inventory below: the VM archive covers the Larry Sharpe channel's videos, shorts, and streams, with an inclusive cutoff of 2017-07-12. Join inventories by exact video ID, not title; do not add their totals together.
+
+The imported checkpoint was last checked on 2026-12-01; this is not a fresh YouTube availability check. Its 2,597 discovered IDs reconcile as follows:
+
+| Transcript state | Videos |
+| --- | ---: |
+| available | 533 |
+| needs_review | 247 |
+| retry_exhausted | 1,777 |
+| temporary_error | 10 |
+| rate_limited | 1 |
+| no_transcript | 9 |
+| pending | 20 |
+
+Scope is separate from transcript state: 2,577 are in scope, 18 precede the cutoff, and two have unknown dates. Failed attempts remain failures; this import does not retry or reset them.
+
+The new queue contains all 780 captured transcripts, with exact source hashes, source URLs, upload dates where known, capture provenance, and explicit `not_publishable` status. The 247 `needs_review` captures remain separate from the 533 successful captures and have no approved passage index. Missing retrieval-method metadata for 27 captures remains null rather than being inferred. Even `available` means successfully captured, not fact-checked or approved policy.
+
+The full source files and the 20,466 timestamped passages for the 533 successful captures are retained in the local archive, not Git. `source_artifact` paths are relative to that archive, not downloadable repository paths. Repository JSON contains metadata only; it does not expose the full transcripts, Studio originals, checkpoint database, raw errors, credentials, or browser profiles. The existing eight-video review batch and three published policy records are unchanged. New policy synthesis, recording/context checks, and Jerome's approval remain required before public policy expansion.
+
+Validation reconciled the checkpoint database and status export by exact ID, checked every captured transcript's SHA-256 against its checkpoint, and matched passage counts and ID sets. Source checkpoint hashes in both JSON files identify the retained local evidence. See the campaign's local import report for storage and transfer receipts.
+
+## Initial two-channel inventory
 
 `data/video-inventory.json` inventories Larry's two initial own-channel sources:
 
