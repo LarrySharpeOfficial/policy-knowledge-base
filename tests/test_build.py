@@ -8,7 +8,7 @@ class PolicyBuildTests(unittest.TestCase):
   env=os.environ.copy(); env.update(extra_env or {})
   subprocess.run([sys.executable,str(ROOT/'scripts'/'build.py')],check=True,capture_output=True,text=True,env=env)
  def test_build_and_checksum(self):
-  self.run_build(); payload=(ROOT/'dist'/'policy-snapshot-v0.1.0.json').read_bytes(); manifest=json.loads((ROOT/'dist'/'manifest.json').read_text()); self.assertEqual(hashlib.sha256(payload).hexdigest(),manifest['sha256']); self.assertEqual(manifest['policy_count'],3)
+  self.run_build(); payload=(ROOT/'dist'/'policy-snapshot-v0.1.0.json').read_bytes(); manifest=json.loads((ROOT/'dist'/'manifest.json').read_text()); self.assertEqual(hashlib.sha256(payload).hexdigest(),manifest['sha256']); self.assertEqual(manifest['policy_count'],15)
  def test_snapshot_is_deterministic(self):
   self.run_build(); first=(ROOT/'dist'/'policy-snapshot-v0.1.0.json').read_bytes(); self.run_build(); self.assertEqual(first,(ROOT/'dist'/'policy-snapshot-v0.1.0.json').read_bytes())
  def test_records_are_approved_published_and_sourced(self):
@@ -19,7 +19,7 @@ class PolicyBuildTests(unittest.TestCase):
   self.assertIn('fetch("policy-snapshot-v0.1.0.json")',js); self.assertNotIn('https://',js)
  def test_every_page_footer_links_to_repository(self):
   self.run_build(); pages=[ROOT/'dist'/'index.html',*sorted((ROOT/'dist'/'policies').glob('*.html'))]; marker='<a href="https://github.com/LarrySharpeOfficial/policy-knowledge-base">GitHub repository</a>'
-  self.assertEqual(len(pages),4)
+  self.assertEqual(len(pages),16)
   for page in pages: self.assertIn(marker,page.read_text(),page.name)
  def test_origin_trial_meta_is_explicitly_configured(self):
   token='test-origin-trial-token'; original=os.environ.get('WEBMCP_ORIGIN_TRIAL_TOKEN','')
